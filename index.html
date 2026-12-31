@@ -1,12 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hanin Wael | GMT314</title><link rel="icon" href="assets/LOGO.png">
 <!-- Fullscreen loading animation based on Hanin's original design -->
 <style id="hw-loading-style">
-html.hw-preload-active{background:#ffdbc4!important;overflow:hidden!important;}
-html.hw-preload-active body{overflow:hidden!important;}
-html.hw-preload-active body>*:not(#hw-preloader){visibility:hidden!important;}
-#hw-preloader{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;isolation:isolate;visibility:visible!important;display:block!important;background:#ffdbc4!important;color:#66143f!important;opacity:1;transition:opacity .38s ease,visibility .38s ease;pointer-events:auto;}
+#hw-preloader{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;isolation:isolate;visibility:visible;display:block!important;background:#ffdbc4!important;color:#66143f!important;opacity:1;transition:opacity .38s ease,visibility .38s ease;pointer-events:auto;}
 #hw-preloader *,#hw-preloader *::before,#hw-preloader *::after{box-sizing:border-box;}
-#hw-preloader.hw-preloader-exit{opacity:0;pointer-events:none;visibility:hidden!important;}
 #hw-preloader .hw-loading-logo{position:absolute!important;inset:4.2% auto auto 4.6%!important;display:block!important;width:clamp(43px,4.25vw,62px)!important;height:auto!important;max-height:10vh!important;object-fit:contain!important;transform:none!important;margin:0!important;padding:0!important;filter:none!important;animation:none!important;}
 #hw-preloader .hw-loading-word{position:absolute!important;left:50%!important;top:35%!important;transform:translateX(-50%);margin:0!important;padding:0!important;color:#66143f!important;font:italic 950 clamp(48px,9.6vmin,100px)/1.05 system-ui,Arial,sans-serif!important;letter-spacing:-.035em!important;white-space:nowrap;}
 #hw-preloader .hw-progress{position:absolute!important;top:51.9%!important;left:50%!important;transform:translateX(-50%);height:clamp(8px,1.3vmin,14px)!important;width:min(38.2vw,550px)!important;background:#dac3ec!important;overflow:hidden!important;margin:0!important;}
@@ -27,24 +23,21 @@ html.hw-preload-active body>*:not(#hw-preloader){visibility:hidden!important;}
 @keyframes hw-loader-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){#hw-preloader .hw-loading-logo{inset:5% auto auto 6%!important;width:48px!important;}#hw-preloader .hw-main-flower{--y:32%;--size:clamp(80px,24vw,112px)}#hw-preloader .hw-loading-word{top:42%!important;font-size:clamp(48px,12vw,71px)!important}#hw-preloader .hw-progress{top:55%!important;width:72vw!important;}#hw-preloader .hw-flower-upper-left{--x:12%;--y:24%}#hw-preloader .hw-flower-upper-right{--x:85%;--y:15%}#hw-preloader .hw-flower-lower-left{--x:11%;--y:86%}#hw-preloader .hw-flower-lower-right{--x:86%;--y:84%}}
 @media(prefers-reduced-motion:reduce){#hw-preloader .hw-flower-spin{animation:none!important}#hw-preloader{transition:none!important}}
+
+/* CSS-only loading sequence. No script or fake network measurement. */
+#hw-preloader{animation:hw-loader-dismiss .38s ease 2.1s forwards;}
+#hw-preloader .hw-progress-fill{animation:hw-progress-grow 2.1s cubic-bezier(.24,.65,.34,1) forwards;}
+@keyframes hw-progress-grow{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes hw-loader-dismiss{0%{opacity:1;visibility:visible;pointer-events:auto}100%{opacity:0;visibility:hidden;pointer-events:none}}
+html:has(#hw-preloader){overflow:hidden;animation:hw-unlock-scroll .01s 2.48s forwards;}
+@keyframes hw-unlock-scroll{to{overflow-y:auto;overflow-x:hidden}}
+@media(prefers-reduced-motion:reduce){
+  #hw-preloader{animation:hw-loader-dismiss .01s linear .55s forwards;}
+  #hw-preloader .hw-progress-fill{animation:hw-progress-grow .55s linear forwards;}
+  html:has(#hw-preloader){animation:hw-unlock-scroll .01s .56s forwards;}
+}
 </style>
-<script>
-(()=>{
-  const root=document.documentElement;root.classList.add('hw-preload-active');
-  const safety=setTimeout(()=>{root.classList.remove('hw-preload-active');document.getElementById('hw-preloader')?.remove();},8000);
-  const mount=()=>{
-    const loader=document.createElement('div');loader.id='hw-preloader';loader.setAttribute('role','status');loader.setAttribute('aria-label','Loading portfolio');
-    const flower=(name,ring=false)=>'<span class="hw-load-flower '+name+(ring?' hw-ring':' hw-square')+'" aria-hidden="true"><span class="hw-flower-spin">'+(ring?Array.from({length:8},(_,i)=>'<i class="hw-petal" style="--p:'+i+'"></i>').join(''):'<i class="hw-cross"></i>')+'<i class="hw-core"></i></span></span>';
-    loader.innerHTML='<img class="hw-loading-logo" src="assets/LOGO.png" alt="">'+flower('hw-flower-upper-left',true)+flower('hw-flower-upper-right')+flower('hw-flower-lower-left')+flower('hw-flower-lower-right',true)+flower('hw-main-flower')+'<p class="hw-loading-word" aria-hidden="true">Loading</p><div class="hw-progress" aria-hidden="true"><span class="hw-progress-fill"></span></div>';
-    document.body.prepend(loader);const fill=loader.querySelector('.hw-progress-fill');const started=performance.now();let ready=document.readyState==='complete',finished=false;
-    window.addEventListener('load',()=>{ready=true;},{once:true});
-    const finish=()=>{if(finished)return;finished=true;fill.style.transform='scaleX(1)';setTimeout(()=>{root.classList.remove('hw-preload-active');loader.classList.add('hw-preloader-exit');setTimeout(()=>{loader.remove();clearTimeout(safety);},420);},250);};
-    const step=(now)=>{if(finished)return;const elapsed=now-started;const min=matchMedia('(prefers-reduced-motion: reduce)').matches?550:1850;if((ready&&elapsed>=min)||elapsed>=5500){finish();return;}const progress=Math.min(.93,1-Math.exp(-elapsed/850));fill.style.transform='scaleX('+progress+')';requestAnimationFrame(step);};
-    requestAnimationFrame(step);setTimeout(finish,6000);
-  };
-  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
-})();
-</script>
+<!-- Loading animation is implemented entirely using HTML and CSS. -->
 <link rel="stylesheet" href="assets/style.css"><style>
 .orbit{inset:10% 2% auto auto;width:92%;aspect-ratio:1;pointer-events:none}
 .orbit b{position:absolute;left:45%;top:45%;transform:rotate(calc(var(--i)*360deg/7)) translateY(-435%) rotate(calc(var(--i)*-360deg/7));animation:circle 32s linear infinite;animation-delay:calc(var(--i)*-32s/7)}
@@ -106,9 +99,43 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 @media(max-width:760px){#work .folder-drawing .drawing-sample{padding:1cqw;gap:1cqw;aspect-ratio:.66}.drawing-label{font-size:clamp(10px,2.5cqw,15px)}.drawing-label small{font-size:clamp(9px,1.9cqw,12px)}}
 @media(prefers-reduced-motion:reduce){#work .folder-drawing .drawing-sample{transition:none}}
 </style><body>
+<div id="hw-preloader" role="status" aria-label="Loading portfolio">
+  <img class="hw-loading-logo" src="assets/LOGO.png" alt="">
+  <span class="hw-load-flower hw-flower-upper-left hw-ring" aria-hidden="true"><span class="hw-flower-spin"><i class="hw-petal" style="--p:0"></i><i class="hw-petal" style="--p:1"></i><i class="hw-petal" style="--p:2"></i><i class="hw-petal" style="--p:3"></i><i class="hw-petal" style="--p:4"></i><i class="hw-petal" style="--p:5"></i><i class="hw-petal" style="--p:6"></i><i class="hw-petal" style="--p:7"></i><i class="hw-core"></i></span></span>
+  <span class="hw-load-flower hw-flower-upper-right hw-square" aria-hidden="true"><span class="hw-flower-spin"><i class="hw-cross"></i><i class="hw-core"></i></span></span>
+  <span class="hw-load-flower hw-flower-lower-left hw-square" aria-hidden="true"><span class="hw-flower-spin"><i class="hw-cross"></i><i class="hw-core"></i></span></span>
+  <span class="hw-load-flower hw-flower-lower-right hw-ring" aria-hidden="true"><span class="hw-flower-spin"><i class="hw-petal" style="--p:0"></i><i class="hw-petal" style="--p:1"></i><i class="hw-petal" style="--p:2"></i><i class="hw-petal" style="--p:3"></i><i class="hw-petal" style="--p:4"></i><i class="hw-petal" style="--p:5"></i><i class="hw-petal" style="--p:6"></i><i class="hw-petal" style="--p:7"></i><i class="hw-core"></i></span></span>
+  <span class="hw-load-flower hw-main-flower hw-square" aria-hidden="true"><span class="hw-flower-spin"><i class="hw-cross"></i><i class="hw-core"></i></span></span>
+  <p class="hw-loading-word" aria-hidden="true">Loading</p>
+  <div class="hw-progress" aria-hidden="true"><span class="hw-progress-fill"></span></div>
+</div>
 <header><img src="assets/LOGO.png" alt="HW"><nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="talk" href="#contact">Let's Talk</a></header>
 <main><section class="hero"><div class="name"><span>✿</span><h1>Hanin<br>Wael</h1></div><div class="art"><div class="arch"></div><strong>Hey<br> I’m ↴</strong><p>Graphic<br>Designer</p><em>Skills</em><img src="assets/hanin.webp" alt="Hanin Wael"><div class="orbit"><b style="--i:0;color:#babaff">Pr</b><b style="--i:1;color:#aaaaff">Ae</b><b style="--i:2;color:#ff4084">Id</b><b style="--i:3;color:#ffab32">Ai</b><b style="--i:4;color:#44baff">Ps</b><b style="--i:5;color:white">CapCut</b><b style="--i:6;color:white">Canva</b></div></div></section>
-<section id="work" aria-label="Explore my work"><div class="wheel"><div class="petals"></div><a class="item drawing" href="#drawing-folder" aria-label="Drawing" aria-controls="drawing-folder"><i aria-hidden="true">✒︎</i>Drawing</a><a class="item photography" href="project/photography.html"><i aria-hidden="true"><span></span></i>Photography</a><a class="item branding" href="project/branding.html"><i aria-hidden="true">B</i>Branding</a><a class="item ui-ux" href="project/ui-ux.html"><i aria-hidden="true"><span>▶</span></i>UI / UX</a><div class="star">✦</div></div>
+<section id="work" class="pf-ready" aria-label="Explore my work">
+  <input type="checkbox" id="pf-toggle" aria-label="Open or close projects flower" aria-controls="portfolio-flower">
+  <div class="wheel" id="portfolio-flower">
+    <span class="pf-wing pf-wing-left" aria-hidden="true"></span>
+    <span class="pf-wing pf-wing-right" aria-hidden="true"></span>
+    <div class="petals" aria-hidden="true"></div>
+    <a class="item drawing" href="#drawing-folder" aria-label="Drawing" aria-controls="drawing-folder">
+      <span class="pf-visual pf-draw-art" aria-hidden="true"><img src="assets/drawing-orange.jpg" alt="" loading="lazy"><img src="assets/drawing-composition.jpg" alt="" loading="lazy"><img src="assets/pencil-06-sphere-and-cube.jpg" alt="" loading="lazy"></span>
+      <span class="pf-item-label">Drawing<span aria-hidden="true">&#8599;</span></span>
+    </a>
+    <a class="item photography" href="project/photography.html">
+      <span class="pf-visual" aria-hidden="true"><span class="pf-camera"></span></span>
+      <span class="pf-item-label">Photography<span aria-hidden="true">&#8599;</span></span>
+    </a>
+    <a class="item branding" href="project/branding.html">
+      <span class="pf-visual pf-brand-art" aria-hidden="true">B</span>
+      <span class="pf-item-label">Branding<span aria-hidden="true">&#8599;</span></span>
+    </a>
+    <a class="item ui-ux" href="project/ui-ux.html">
+      <span class="pf-visual" aria-hidden="true"><span class="pf-window"></span></span>
+      <span class="pf-item-label">UI / UX<span aria-hidden="true">&#8599;</span></span>
+    </a>
+    <label for="pf-toggle" class="pf-center"><span class="pf-center-symbol" aria-hidden="true">&#10022;</span><span class="pf-center-text pf-open-text">Projects</span><span class="pf-center-text pf-close-text">Close</span></label>
+  </div>
+  <p class="pf-hint"><span class="pf-closed-hint">Click to open</span><span class="pf-open-hint">Choose a petal to explore</span></p>
 <div class="folder folder-drawing" id="drawing-folder" tabindex="-1" role="group" aria-label="Drawing collections">
   <span class="folder-tab">Drawing</span>
   <div class="folder-grid">
@@ -124,36 +151,57 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 </section>
 <section id="about"><h2>Hi, I’m Hanin!</h2><p>I’m a graphic designer based in Egypt. I work with type, photography and illustration to create brand identities and digital experiences.</p></section><section id="services"><h2>Services</h2><p>Illustration • Photography • Visual identity • Web &amp; app design</p></section></main>
 <footer id="contact"><div><h2>Contact Me</h2><p>Have a project in mind?</p></div><form id="message" method="post" action="https://formspree.io/f/mgayqyay"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button type="submit">Send message</button></form></footer>
-<!-- Interactive paper flower: Home projects only -->
-<script>
-(() => {
- const work=document.querySelector('#work');
- if(!work || work.classList.contains('pf-ready')) return;
- const wheel=work.querySelector('.wheel'); const star=wheel?.querySelector('.star');
- const cards=wheel?[...wheel.querySelectorAll('a.item')]:[];
- if(!star||cards.length!==4) return;
- const style=document.createElement('style'); style.textContent="/* Projects flower — scoped to the existing #work section. */\n#work.pf-ready{position:relative;padding:24px 0 18px;overflow:hidden}\n#work.pf-ready .wheel{position:relative;width:min(100%,650px);height:clamp(345px,64vw,490px);aspect-ratio:auto;margin:0 auto;animation:none;rotate:none;perspective:1100px;--pw:clamp(104px,24vw,170px);--ph:clamp(100px,22vw,150px);--core:clamp(86px,19vw,130px);--px:clamp(91px,24vw,151px);--py:clamp(97px,25vw,139px)}\n#work.pf-ready .petals{inset:auto;left:50%;top:50%;width:clamp(150px,43vw,320px);height:auto;aspect-ratio:1;background:#dcc5ef;transform:translate(-50%,-50%) rotate(-2deg) scale(.88);transition:transform .8s cubic-bezier(.2,.8,.25,1.15),background .65s;pointer-events:none}\n#work.pf-ready.pf-open .petals{transform:translate(-50%,-50%) rotate(2deg) scale(1.03);background:#ba96ce}\n#work.pf-ready .pf-wing{position:absolute;left:50%;top:50%;width:calc(var(--pw)*.67);height:calc(var(--ph)*.8);background:#f0c4cc;border-radius:12px 12px 65px 65px;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5);transition:transform .8s cubic-bezier(.2,.85,.22,1.15),opacity .45s;z-index:1}\n#work.pf-ready.pf-open .pf-wing-left{opacity:1;transform:translate(calc(-50% - var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(-24deg)}\n#work.pf-ready.pf-open .pf-wing-right{opacity:1;transform:translate(calc(-50% + var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(24deg)}\n#work.pf-ready .item{box-sizing:border-box;position:absolute;left:50%;top:50%;bottom:auto;right:auto;width:var(--pw);height:var(--ph);aspect-ratio:auto;margin:0;padding:10px;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:6px;background:var(--tone);color:#402137;text-decoration:none;border:0;border-radius:16px;box-shadow:0 7px 0 var(--edge),0 16px 24px #26081955;animation:none;translate:none;rotate:none;scale:none;transform:translate(-50%,-50%) var(--fold) scale(.58);transform-origin:center;opacity:0;visibility:hidden;pointer-events:none;backface-visibility:hidden;transition:transform .78s cubic-bezier(.18,.83,.25,1.13),opacity .38s,visibility 0s .78s;z-index:2;white-space:normal}\n#work.pf-ready .item::before{content:'';position:absolute;inset:5px;border:1px solid #fff8;border-radius:12px;pointer-events:none}\n#work.pf-ready .drawing{--tone:#eac1cc;--edge:#c993a9;--dx:0px;--dy:calc(-1 * var(--py));--r:-2deg;--fold:rotateX(-94deg);--delay:0ms}\n#work.pf-ready .photography{--tone:#e4c8ef;--edge:#b89bc9;--dx:calc(-1 * var(--px));--dy:0px;--r:-3deg;--fold:rotateY(94deg);--delay:120ms}\n#work.pf-ready .branding{--tone:#e4a5c5;--edge:#c486a9;--dx:var(--px);--dy:0px;--r:3deg;--fold:rotateY(-94deg);--delay:240ms}\n#work.pf-ready .ui-ux{--tone:#d8bae9;--edge:#a98abe;--dx:0px;--dy:var(--py);--r:2deg;--fold:rotateX(94deg);--delay:360ms}\n#work.pf-ready.pf-open .item{opacity:1;visibility:visible;pointer-events:auto;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));transition-delay:var(--delay),var(--delay),0s}\n#work.pf-ready.pf-open .item:is(:hover,:focus-visible){transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(0deg) scale(1.05);z-index:4;transition-duration:.24s;transition-delay:0s;outline:2px solid #fff4e5;outline-offset:3px}\n#work.pf-ready .pf-visual{display:grid;place-items:center;position:relative;flex:1;min-height:0;border-radius:9px;background:#fff5;overflow:hidden}\n#work.pf-ready .pf-item-label{display:flex;justify-content:space-between;align-items:center;gap:4px;font:700 clamp(10px,1.5vw,14px)/1.1 Nunito,Arial,sans-serif;white-space:nowrap}\n#work.pf-ready .pf-draw-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#ead0c6;padding:3px}\n#work.pf-ready .pf-draw-art img{display:block;position:static;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;aspect-ratio:auto;border-radius:3px;margin:0}\n#work.pf-ready .pf-draw-art img:first-child{grid-row:span 2}\n#work.pf-ready .pf-brand-art{font:italic clamp(48px,8vw,72px)/.85 Georgia,serif;background:transparent;color:#66143f}\n#work.pf-ready .pf-camera{display:block;width:clamp(51px,10vw,90px);height:clamp(32px,6vw,53px);position:relative;background:#3c2638;border-radius:7px;transform:rotate(-7deg);box-shadow:0 4px 0 #211420}\n#work.pf-ready .pf-camera:before{content:'';position:absolute;top:-10%;left:12%;width:29%;height:14%;background:#3c2638;border-radius:3px 3px 0 0}\n#work.pf-ready .pf-camera:after{content:'';position:absolute;width:46%;aspect-ratio:1;left:31%;top:10%;border-radius:50%;background:radial-gradient(circle,#b6a7b4 0 17%,#514659 19% 36%,#a58b9f 38% 52%,#271b2c 54%);border:2px solid #a68b9f}\n#work.pf-ready .pf-window{width:70%;height:65%;position:relative;border:2px solid #73517e;border-radius:5px}\n#work.pf-ready .pf-window:before{content:'•••';position:absolute;top:0;left:0;width:100%;height:25%;line-height:1;font-size:10px;letter-spacing:2px;padding-left:3px;border-bottom:1px solid #73517e}\n#work.pf-ready .pf-window:after{content:'';position:absolute;inset:36% 9% 12%;background:linear-gradient(90deg,transparent 44%,#73517e 45% 48%,transparent 49%);border:1px solid #73517e}\n#work.pf-ready .pf-center{box-sizing:border-box;position:absolute;left:50%;top:50%;width:var(--core);height:var(--core);padding:8px;border:0;border-radius:17px;background:#fff4e5;color:#66143f;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;transform:translate(-50%,-50%);box-shadow:0 7px 0 #ceadbf,0 15px 25px #26081944;z-index:5;cursor:pointer;transition:transform .32s}\n#work.pf-ready .pf-center:hover{transform:translate(-50%,-50%) scale(1.045);box-shadow:0 7px 0 #ceadbf,0 15px 25px #26081944}\n#work.pf-ready .pf-center:focus-visible{outline:3px solid #ffbf36;outline-offset:5px}\n#work.pf-ready .pf-center-symbol{font:clamp(27px,5vw,40px)/1 Georgia,serif;transition:transform .6s}\n#work.pf-ready .pf-center-text{font:700 clamp(11px,1.5vw,14px)/1.2 Nunito,Arial,sans-serif}\n#work.pf-ready.pf-open .pf-center-symbol{transform:rotate(45deg)}\n#work.pf-ready .pf-hint{margin:0 auto;text-align:center;font:600 13px/1.4 Nunito,Arial,sans-serif;color:#f9e4ee;padding:0 8px 6px}\n#work.pf-ready .folder:not(:target){opacity:0!important;visibility:hidden!important;pointer-events:none!important}\n#work.pf-ready #drawing-folder:target{opacity:1;visibility:visible;pointer-events:auto;z-index:20}\n@media(max-width:380px){#work.pf-ready .wheel{--pw:94px;--ph:94px;--px:82px;--py:95px;--core:79px;height:330px}#work.pf-ready .item{padding:7px;gap:4px;border-radius:12px}#work.pf-ready .pf-item-label{font-size:9px}}\n@media(prefers-reduced-motion:reduce){#work.pf-ready *,#work.pf-ready *::before,#work.pf-ready *::after{transition:none!important;animation:none!important}}\n"; document.head.append(style);
- const newSpan=(cls,text='')=>{const s=document.createElement('span');s.className=cls;s.textContent=text;return s;};
- for(const side of ['left','right']){const wing=newSpan('pf-wing pf-wing-'+side);wing.setAttribute('aria-hidden','true');wheel.prepend(wing);}
- cards.forEach(card=>{
-  const label=Array.from(card.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()||card.getAttribute('aria-label')||card.textContent.trim();
-  const visual=newSpan('pf-visual');visual.setAttribute('aria-hidden','true');
-  if(card.classList.contains('drawing')){visual.classList.add('pf-draw-art');work.querySelectorAll('.folder-drawing .drawing-sample img').forEach(img=>{const copy=img.cloneNode(false);copy.alt='';copy.loading='lazy';visual.append(copy);});}
-  else if(card.classList.contains('photography')) visual.append(newSpan('pf-camera'));
-  else if(card.classList.contains('branding')){visual.classList.add('pf-brand-art');visual.textContent='B';}
-  else visual.append(newSpan('pf-window'));
-  const caption=newSpan('pf-item-label');const arrow=newSpan('', '↗');arrow.setAttribute('aria-hidden','true');caption.append(document.createTextNode(label),arrow);card.replaceChildren(visual,caption);
- });
- const button=document.createElement('button');button.type='button';button.className='pf-center';button.setAttribute('aria-controls','portfolio-flower');wheel.id='portfolio-flower';const symbol=newSpan('pf-center-symbol','✦');symbol.setAttribute('aria-hidden','true');const title=newSpan('pf-center-text','Projects');button.append(symbol,title);star.replaceWith(button);
- const hint=document.createElement('p');hint.className='pf-hint';hint.setAttribute('aria-live','polite');wheel.after(hint);
- work.classList.add('pf-ready');
- let opened=false;const setOpen=next=>{opened=next;work.classList.toggle('pf-open',next);button.setAttribute('aria-expanded',String(next));button.setAttribute('aria-label',next?'Close projects flower':'Open projects flower');title.textContent=next?'Close':'Projects';hint.textContent=next?'Choose a petal to explore':'Click to open';cards.forEach(card=>{card.tabIndex=next?0:-1;card.setAttribute('aria-hidden',String(!next));});};
- button.addEventListener('click',()=>{if(location.hash==='#drawing-folder')history.replaceState(null,'','#work');setOpen(!opened);});
- const syncDrawing=()=>{if(location.hash==='#drawing-folder'){setOpen(true);work.querySelector('#drawing-folder')?.focus({preventScroll:true});}};
- window.addEventListener('hashchange',syncDrawing);work.addEventListener('keydown',e=>{if(e.key==='Escape'){if(location.hash==='#drawing-folder'){history.replaceState(null,'','#work');button.focus();}else if(opened){setOpen(false);button.focus();}}});
- setOpen(location.hash==='#drawing-folder');syncDrawing();
-})();
-</script>
+<!-- CSS-only paper flower: Home projects only -->
+<style id="paper-flower-css-only">
+/* Projects flower — scoped to the existing #work section. */
+#work.pf-ready{position:relative;padding:24px 0 18px;overflow:hidden}
+#work.pf-ready .wheel{position:relative;width:min(100%,650px);height:clamp(345px,64vw,490px);aspect-ratio:auto;margin:0 auto;animation:none;rotate:none;perspective:1100px;--pw:clamp(104px,24vw,170px);--ph:clamp(100px,22vw,150px);--core:clamp(86px,19vw,130px);--px:clamp(91px,24vw,151px);--py:clamp(97px,25vw,139px)}
+#work.pf-ready .petals{inset:auto;left:50%;top:50%;width:clamp(150px,43vw,320px);height:auto;aspect-ratio:1;background:#dcc5ef;transform:translate(-50%,-50%) rotate(-2deg) scale(.88);transition:transform .8s cubic-bezier(.2,.8,.25,1.15),background .65s;pointer-events:none}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .petals{transform:translate(-50%,-50%) rotate(2deg) scale(1.03);background:#ba96ce}
+#work.pf-ready .pf-wing{position:absolute;left:50%;top:50%;width:calc(var(--pw)*.67);height:calc(var(--ph)*.8);background:#f0c4cc;border-radius:12px 12px 65px 65px;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5);transition:transform .8s cubic-bezier(.2,.85,.22,1.15),opacity .45s;z-index:1}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-wing-left{opacity:1;transform:translate(calc(-50% - var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(-24deg)}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-wing-right{opacity:1;transform:translate(calc(-50% + var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(24deg)}
+#work.pf-ready .item{box-sizing:border-box;position:absolute;left:50%;top:50%;bottom:auto;right:auto;width:var(--pw);height:var(--ph);aspect-ratio:auto;margin:0;padding:10px;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:6px;background:var(--tone);color:#402137;text-decoration:none;border:0;border-radius:16px;box-shadow:0 7px 0 var(--edge),0 16px 24px #26081955;animation:none;translate:none;rotate:none;scale:none;transform:translate(-50%,-50%) var(--fold) scale(.58);transform-origin:center;opacity:0;visibility:hidden;pointer-events:none;backface-visibility:hidden;transition:transform .78s cubic-bezier(.18,.83,.25,1.13),opacity .38s,visibility 0s .78s;z-index:2;white-space:normal}
+#work.pf-ready .item::before{content:'';position:absolute;inset:5px;border:1px solid #fff8;border-radius:12px;pointer-events:none}
+#work.pf-ready .drawing{--tone:#eac1cc;--edge:#c993a9;--dx:0px;--dy:calc(-1 * var(--py));--r:-2deg;--fold:rotateX(-94deg);--delay:0ms}
+#work.pf-ready .photography{--tone:#e4c8ef;--edge:#b89bc9;--dx:calc(-1 * var(--px));--dy:0px;--r:-3deg;--fold:rotateY(94deg);--delay:120ms}
+#work.pf-ready .branding{--tone:#e4a5c5;--edge:#c486a9;--dx:var(--px);--dy:0px;--r:3deg;--fold:rotateY(-94deg);--delay:240ms}
+#work.pf-ready .ui-ux{--tone:#d8bae9;--edge:#a98abe;--dx:0px;--dy:var(--py);--r:2deg;--fold:rotateX(94deg);--delay:360ms}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .item{opacity:1;visibility:visible;pointer-events:auto;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));transition-delay:var(--delay),var(--delay),0s}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .item:is(:hover,:focus-visible){transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(0deg) scale(1.05);z-index:4;transition-duration:.24s;transition-delay:0s;outline:2px solid #fff4e5;outline-offset:3px}
+#work.pf-ready .pf-visual{display:grid;place-items:center;position:relative;flex:1;min-height:0;border-radius:9px;background:#fff5;overflow:hidden}
+#work.pf-ready .pf-item-label{display:flex;justify-content:space-between;align-items:center;gap:4px;font:700 clamp(10px,1.5vw,14px)/1.1 Nunito,Arial,sans-serif;white-space:nowrap}
+#work.pf-ready .pf-draw-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#ead0c6;padding:3px}
+#work.pf-ready .pf-draw-art img{display:block;position:static;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;aspect-ratio:auto;border-radius:3px;margin:0}
+#work.pf-ready .pf-draw-art img:first-child{grid-row:span 2}
+#work.pf-ready .pf-brand-art{font:italic clamp(48px,8vw,72px)/.85 Georgia,serif;background:transparent;color:#66143f}
+#work.pf-ready .pf-camera{display:block;width:clamp(51px,10vw,90px);height:clamp(32px,6vw,53px);position:relative;background:#3c2638;border-radius:7px;transform:rotate(-7deg);box-shadow:0 4px 0 #211420}
+#work.pf-ready .pf-camera:before{content:'';position:absolute;top:-10%;left:12%;width:29%;height:14%;background:#3c2638;border-radius:3px 3px 0 0}
+#work.pf-ready .pf-camera:after{content:'';position:absolute;width:46%;aspect-ratio:1;left:31%;top:10%;border-radius:50%;background:radial-gradient(circle,#b6a7b4 0 17%,#514659 19% 36%,#a58b9f 38% 52%,#271b2c 54%);border:2px solid #a68b9f}
+#work.pf-ready .pf-window{width:70%;height:65%;position:relative;border:2px solid #73517e;border-radius:5px}
+#work.pf-ready .pf-window:before{content:'•••';position:absolute;top:0;left:0;width:100%;height:25%;line-height:1;font-size:10px;letter-spacing:2px;padding-left:3px;border-bottom:1px solid #73517e}
+#work.pf-ready .pf-window:after{content:'';position:absolute;inset:36% 9% 12%;background:linear-gradient(90deg,transparent 44%,#73517e 45% 48%,transparent 49%);border:1px solid #73517e}
+#work.pf-ready .pf-center{box-sizing:border-box;position:absolute;left:50%;top:50%;width:var(--core);height:var(--core);padding:8px;border:0;border-radius:17px;background:#fff4e5;color:#66143f;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;transform:translate(-50%,-50%);box-shadow:0 7px 0 #ceadbf,0 15px 25px #26081944;z-index:5;cursor:pointer;transition:transform .32s}
+#work.pf-ready .pf-center:hover{transform:translate(-50%,-50%) scale(1.045);box-shadow:0 7px 0 #ceadbf,0 15px 25px #26081944}
+#work.pf-ready .pf-center:focus-visible{outline:3px solid #ffbf36;outline-offset:5px}
+#work.pf-ready .pf-center-symbol{font:clamp(27px,5vw,40px)/1 Georgia,serif;transition:transform .6s}
+#work.pf-ready .pf-center-text{font:700 clamp(11px,1.5vw,14px)/1.2 Nunito,Arial,sans-serif}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-center-symbol{transform:rotate(45deg)}
+#work.pf-ready .pf-hint{margin:0 auto;text-align:center;font:600 13px/1.4 Nunito,Arial,sans-serif;color:#f9e4ee;padding:0 8px 6px}
+#work.pf-ready .folder:not(:target){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#work.pf-ready #drawing-folder:target{opacity:1;visibility:visible;pointer-events:auto;z-index:20}
+@media(max-width:380px){#work.pf-ready .wheel{--pw:94px;--ph:94px;--px:82px;--py:95px;--core:79px;height:330px}#work.pf-ready .item{padding:7px;gap:4px;border-radius:12px}#work.pf-ready .pf-item-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#work.pf-ready *,#work.pf-ready *::before,#work.pf-ready *::after{transition:none!important;animation:none!important}}
+
+/* HTML checkbox supplies the open/closed state; the CSS transitions remain unchanged. */
+#work.pf-ready #pf-toggle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0;}
+#work.pf-ready #pf-toggle:focus-visible ~ .wheel .pf-center{outline:3px solid #ffbf36;outline-offset:5px;}
+#work.pf-ready .pf-center .pf-close-text,#work.pf-ready .pf-hint .pf-open-hint{display:none;}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-center .pf-open-text,
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-hint .pf-closed-hint{display:none;}
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-center .pf-close-text,
+#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-hint .pf-open-hint{display:inline;}
+</style>
 <style id="paper-flower-refinement">
 /* Clear the old wheel badge styles only inside the new project petals. */
 #work.pf-ready .wheel a.item > .pf-visual,
