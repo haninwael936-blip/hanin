@@ -45,17 +45,39 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 }
 @media(max-width:760px){#work .folder{width:86%;padding:4%;border-radius:3cqw;gap:3cqw}.folder-grid{gap:2cqw}.folder-card{border-radius:2cqw;gap:2cqw}.folder-card b{font-size:9cqw}.folder-tab{padding:2cqw;border-radius:3cqw 3cqw 0 0}.folder-caption{font-size:2.4cqw}}
 @media(prefers-reduced-motion:reduce){#work .folder{transition:none}}
-#work .drawing-sample{padding:.45cqw;overflow:hidden} #work .drawing-sample img{display:block;width:100%;height:100%;max-height:100%;margin:0;object-fit:contain;border-radius:.65cqw;background:#f6e9df}</style><body>
+#work .drawing-sample{padding:.45cqw;overflow:hidden} #work .drawing-sample img{display:block;width:100%;height:100%;max-height:100%;margin:0;object-fit:contain;border-radius:.65cqw;background:#f6e9df}/* Choose a drawing collection directly from the Home folder. */
+#work .folder-drawing:target,#work .folder-drawing:focus-within{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);z-index:6;outline:none}
+#work:has(#drawing-folder:target) :is(.wheel,.item){animation-play-state:paused}
+#work .folder-drawing .drawing-sample{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:.70;gap:.4cqw;text-decoration:none;min-height:0;padding:.55cqw;color:#66143f;transition:transform .18s ease,box-shadow .18s ease}
+#work .folder-drawing .drawing-sample img{width:100%;height:100%;min-width:0;min-height:0;margin:0;object-fit:contain;border-radius:.6cqw}
+.drawing-label{display:block;width:100%;text-align:center;line-height:1.15;font:600 clamp(11px,1.3cqw,19px)/1.15 Fredoka,Arial,sans-serif;padding:.4cqw 0 .3cqw}
+.drawing-label small{display:block;margin-top:.35cqw;font:700 clamp(9px,.95cqw,14px)/1.2 Nunito,Arial,sans-serif;color:#793e62}
+#work .folder-drawing .drawing-sample:hover,#work .folder-drawing .drawing-sample:focus-visible{transform:translateY(-.5cqw);box-shadow:0 .5cqw 0 #66143f44;outline:2px solid #66143f;outline-offset:2px}
+.folder-close{display:none;white-space:nowrap}
+#drawing-folder:target .folder-close{display:inline-block}
+.folder-drawing .folder-caption a{font-weight:900}
+@media(max-width:760px){#work .folder-drawing .drawing-sample{padding:1cqw;gap:1cqw;aspect-ratio:.66}.drawing-label{font-size:clamp(10px,2.5cqw,15px)}.drawing-label small{font-size:clamp(9px,1.9cqw,12px)}}
+@media(prefers-reduced-motion:reduce){#work .folder-drawing .drawing-sample{transition:none}}
+</style><body>
 <header><img src="assets/LOGO.png" alt="HW"><nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="talk" href="#contact">Let's Talk</a></header>
 <main><section class="hero"><div class="name"><span>✿</span><h1>Hanin<br>Wael</h1></div><div class="art"><div class="arch"></div><strong>Hey<br> I’m ↴</strong><p>Graphic<br>Designer</p><em>Skills</em><img src="assets/hanin.webp" alt="Hanin Wael"><div class="orbit"><b style="--i:0;color:#babaff">Pr</b><b style="--i:1;color:#aaaaff">Ae</b><b style="--i:2;color:#ff4084">Id</b><b style="--i:3;color:#ffab32">Ai</b><b style="--i:4;color:#44baff">Ps</b><b style="--i:5;color:white">CapCut</b><b style="--i:6;color:white">Canva</b></div></div></section>
-<section id="work" aria-label="Explore my work"><div class="wheel"><div class="petals"></div><a class="item drawing" href="project/drawing.html"><i aria-hidden="true">✒︎</i>Drawing</a><a class="item photography" href="project/photography.html"><i aria-hidden="true"><span></span></i>Photography</a><a class="item branding" href="project/branding.html"><i aria-hidden="true">B</i>Branding</a><a class="item ui-ux" href="project/ui-ux.html"><i aria-hidden="true"><span>▶</span></i>UI / UX</a><div class="star">✦</div></div>
-<a class="folder folder-drawing" href="project/drawing.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">Drawing</span><span class="folder-grid"><span class="folder-card drawing-sample"><img src="assets/drawing-orange.jpg" alt="Orange study"></span><span class="folder-card drawing-sample"><img src="assets/drawing-pepper.jpg" alt="Red bell pepper"></span><span class="folder-card drawing-sample"><img src="assets/drawing-composition.jpg" alt="Geometric composition"></span></span><span class="folder-caption"><span>3D drawings &#183; Color studies</span><span class="folder-open">Explore projects &#8599;</span></span></a>
+<section id="work" aria-label="Explore my work"><div class="wheel"><div class="petals"></div><a class="item drawing" href="#drawing-folder" aria-label="Drawing" aria-controls="drawing-folder"><i aria-hidden="true">✒︎</i>Drawing</a><a class="item photography" href="project/photography.html"><i aria-hidden="true"><span></span></i>Photography</a><a class="item branding" href="project/branding.html"><i aria-hidden="true">B</i>Branding</a><a class="item ui-ux" href="project/ui-ux.html"><i aria-hidden="true"><span>▶</span></i>UI / UX</a><div class="star">✦</div></div>
+<div class="folder folder-drawing" id="drawing-folder" tabindex="-1" role="group" aria-label="Drawing collections">
+  <span class="folder-tab">Drawing</span>
+  <div class="folder-grid">
+    <a class="folder-card drawing-sample" href="project/drawing.html#colored-drawings"><img src="assets/drawing-orange.jpg" alt=""><span class="drawing-label">3D Colored<br>Drawings<small>7 artworks</small></span></a>
+    <a class="folder-card drawing-sample" href="project/drawing.html#color-studies"><img src="assets/drawing-composition.jpg" alt=""><span class="drawing-label">Color &amp;<br>Composition<small>4 artworks</small></span></a>
+    <a class="folder-card drawing-sample" href="project/drawing.html#pencil-drawings"><img src="assets/pencil-06-sphere-and-cube.jpg" alt=""><span class="drawing-label">Pencil<br>Drawings<small>25 artworks</small></span></a>
+  </div>
+  <div class="folder-caption"><span>Choose a collection</span><a href="project/drawing.html" class="folder-open">View all &#8599;</a><a href="#work" class="folder-close" aria-label="Close drawing collections">Close &#215;</a></div>
+</div>
 <a class="folder folder-photography" href="project/photography.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">Photography</span><span class="folder-grid"><span class="folder-card"><b aria-hidden="true">&#9673;</b>Portraits</span><span class="folder-card"><b aria-hidden="true">&#10023;</b>Details</span><span class="folder-card"><b aria-hidden="true">&#9650;</b>Places</span></span><span class="folder-caption"><span>Project previews</span><span class="folder-open">Explore projects &#8599;</span></span></a>
 <a class="folder folder-branding" href="project/branding.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">Branding</span><span class="folder-grid"><span class="folder-card"><b aria-hidden="true">B</b>Logos</span><span class="folder-card"><b aria-hidden="true">&#9672;</b>Identity</span><span class="folder-card"><b aria-hidden="true">&#9638;</b>Applications</span></span><span class="folder-caption"><span>Project previews</span><span class="folder-open">Explore projects &#8599;</span></span></a>
 <a class="folder folder-ui-ux" href="project/ui-ux.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">UI / UX</span><span class="folder-grid"><span class="folder-card"><b aria-hidden="true">&#9635;</b>Web design</span><span class="folder-card"><b aria-hidden="true">&#9647;</b>App design</span><span class="folder-card"><b aria-hidden="true">&#8862;</b>Interfaces</span></span><span class="folder-caption"><span>Project previews</span><span class="folder-open">Explore projects &#8599;</span></span></a>
 </section>
 <section id="about"><h2>Hi, I’m Hanin!</h2><p>I’m a graphic designer based in Egypt. I work with type, photography and illustration to create brand identities and digital experiences.</p></section><section id="services"><h2>Services</h2><p>Illustration • Photography • Visual identity • Web &amp; app design</p></section></main>
 <footer id="contact"><div><h2>Contact Me</h2><p>Have a project in mind?</p></div><form id="message" method="post" action="https://formspree.io/f/mgayqyay"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button type="submit">Send message</button></form></footer></body></html>
+
 
 
 
