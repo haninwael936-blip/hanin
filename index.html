@@ -85,19 +85,19 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 }
 @media(max-width:760px){#work .folder{width:86%;padding:4%;border-radius:3cqw;gap:3cqw}.folder-grid{gap:2cqw}.folder-card{border-radius:2cqw;gap:2cqw}.folder-card b{font-size:9cqw}.folder-tab{padding:2cqw;border-radius:3cqw 3cqw 0 0}.folder-caption{font-size:2.4cqw}}
 @media(prefers-reduced-motion:reduce){#work .folder{transition:none}}
-#work .drawing-sample{padding:.45cqw;overflow:hidden} #work .drawing-sample img{display:block;width:100%;height:100%;max-height:100%;margin:0;object-fit:contain;border-radius:.65cqw;background:#f6e9df}/* Choose a drawing collection directly from the Home folder. */
-#work .folder-drawing:target,#work .folder-drawing:focus-within{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);z-index:6;outline:none}
-#work:has(#drawing-folder:target) :is(.wheel,.item){animation-play-state:paused}
-#work .folder-drawing .drawing-sample{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:.70;gap:.4cqw;text-decoration:none;min-height:0;padding:.55cqw;color:#66143f;transition:transform .18s ease,box-shadow .18s ease}
-#work .folder-drawing .drawing-sample img{width:100%;height:100%;min-width:0;min-height:0;margin:0;object-fit:contain;border-radius:.6cqw}
+#work .drawing-sample{padding:.45cqw;overflow:hidden} #work .drawing-sample img{display:block;width:100%;height:100%;max-height:100%;margin:0;object-fit:contain;border-radius:.65cqw;background:#f6e9df}/* Choose a drawing or photography collection directly from the Home folder. */
+#work :is(.folder-drawing,.folder-photography):target,#work :is(.folder-drawing,.folder-photography):focus-within{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);z-index:6;outline:none}
+#work:has(:is(#drawing-folder,#photography-folder):target) :is(.wheel,.item){animation-play-state:paused}
+#work :is(.folder-drawing,.folder-photography) .drawing-sample{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:.70;gap:.4cqw;text-decoration:none;min-height:0;padding:.55cqw;color:#66143f;transition:transform .18s ease,box-shadow .18s ease}
+#work :is(.folder-drawing,.folder-photography) .drawing-sample img{width:100%;height:100%;min-width:0;min-height:0;margin:0;object-fit:contain;border-radius:.6cqw}
 .drawing-label{display:block;width:100%;text-align:center;line-height:1.15;font:600 clamp(11px,1.3cqw,19px)/1.15 Fredoka,Arial,sans-serif;padding:.4cqw 0 .3cqw}
 .drawing-label small{display:block;margin-top:.35cqw;font:700 clamp(9px,.95cqw,14px)/1.2 Nunito,Arial,sans-serif;color:#793e62}
-#work .folder-drawing .drawing-sample:hover,#work .folder-drawing .drawing-sample:focus-visible{transform:translateY(-.5cqw);box-shadow:0 .5cqw 0 #66143f44;outline:2px solid #66143f;outline-offset:2px}
+#work :is(.folder-drawing,.folder-photography) .drawing-sample:hover,#work :is(.folder-drawing,.folder-photography) .drawing-sample:focus-visible{transform:translateY(-.5cqw);box-shadow:0 .5cqw 0 #66143f44;outline:2px solid #66143f;outline-offset:2px}
 .folder-close{display:none;white-space:nowrap}
-#drawing-folder:target .folder-close{display:inline-block}
-.folder-drawing .folder-caption a{font-weight:900}
-@media(max-width:760px){#work .folder-drawing .drawing-sample{padding:1cqw;gap:1cqw;aspect-ratio:.66}.drawing-label{font-size:clamp(10px,2.5cqw,15px)}.drawing-label small{font-size:clamp(9px,1.9cqw,12px)}}
-@media(prefers-reduced-motion:reduce){#work .folder-drawing .drawing-sample{transition:none}}
+:is(#drawing-folder,#photography-folder):target .folder-close{display:inline-block}
+:is(.folder-drawing,.folder-photography) .folder-caption a{font-weight:900}
+@media(max-width:760px){#work :is(.folder-drawing,.folder-photography) .drawing-sample{padding:1cqw;gap:1cqw;aspect-ratio:.66}.drawing-label{font-size:clamp(10px,2.5cqw,15px)}.drawing-label small{font-size:clamp(9px,1.9cqw,12px)}}
+@media(prefers-reduced-motion:reduce){#work :is(.folder-drawing,.folder-photography) .drawing-sample{transition:none}}
 </style><body>
 <div id="hw-preloader" role="status" aria-label="Loading portfolio">
   <img class="hw-loading-logo" src="assets/LOGO.png" alt="">
@@ -121,7 +121,7 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
       <span class="pf-visual pf-draw-art" aria-hidden="true"><img src="assets/drawing-orange.jpg" alt="" loading="lazy"><img src="assets/drawing-composition.jpg" alt="" loading="lazy"><img src="assets/pencil-06-sphere-and-cube.jpg" alt="" loading="lazy"></span>
       <span class="pf-item-label">Drawing<span aria-hidden="true">&#8599;</span></span>
     </a>
-    <a class="item photography" href="project/photography.html">
+    <a class="item photography" href="#photography-folder" aria-label="Photography" aria-controls="photography-folder">
       <span class="pf-visual" aria-hidden="true"><span class="pf-camera"></span></span>
       <span class="pf-item-label">Photography<span aria-hidden="true">&#8599;</span></span>
     </a>
@@ -145,7 +145,15 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
   </div>
   <div class="folder-caption"><span>Choose a collection</span><a href="project/drawing.html" class="folder-open">View all &#8599;</a><a href="#work" class="folder-close" aria-label="Close drawing collections">Close &#215;</a></div>
 </div>
-<a class="folder folder-photography" href="project/photography.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">Photography</span><span class="folder-grid"><span class="folder-card"><b aria-hidden="true">&#9673;</b>Portraits</span><span class="folder-card"><b aria-hidden="true">&#10023;</b>Details</span><span class="folder-card"><b aria-hidden="true">&#9650;</b>Places</span></span><span class="folder-caption"><span>Project previews</span><span class="folder-open">Explore projects &#8599;</span></span></a>
+<div class="folder folder-photography" id="photography-folder" tabindex="-1" role="group" aria-label="Photography collections">
+  <span class="folder-tab">Photography</span>
+  <div class="folder-grid">
+    <a class="folder-card drawing-sample" href="project/photography.html#sunsets"><img src="assets/photo-01-road-at-sunset.jpg" alt=""><span class="drawing-label">Golden Hour<br>&amp; Night<small>9 photos</small></span></a>
+    <a class="folder-card drawing-sample" href="project/photography.html#coast"><img src="assets/photo-08-turquoise-coast.jpg" alt=""><span class="drawing-label">Coast &amp;<br>Water<small>6 photos</small></span></a>
+    <a class="folder-card drawing-sample" href="project/photography.html#nature"><img src="assets/photo-06-palm-trees.jpg" alt=""><span class="drawing-label">Places &amp;<br>Nature<small>5 photos</small></span></a>
+  </div>
+  <div class="folder-caption"><span>Choose a collection</span><a href="project/photography.html" class="folder-open">View all &#8599;</a><a href="#work" class="folder-close" aria-label="Close photography collections">Close &#215;</a></div>
+</div>
 <a class="folder folder-branding" href="project/branding.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">Branding</span><span class="folder-grid"><span class="folder-card"><b aria-hidden="true">B</b>Logos</span><span class="folder-card"><b aria-hidden="true">&#9672;</b>Identity</span><span class="folder-card"><b aria-hidden="true">&#9638;</b>Applications</span></span><span class="folder-caption"><span>Project previews</span><span class="folder-open">Explore projects &#8599;</span></span></a>
 <a class="folder folder-ui-ux" href="project/ui-ux.html" tabindex="-1" aria-hidden="true"><span class="folder-tab">UI / UX</span><span class="folder-grid"><span class="folder-card"><b aria-hidden="true">&#9635;</b>Web design</span><span class="folder-card"><b aria-hidden="true">&#9647;</b>App design</span><span class="folder-card"><b aria-hidden="true">&#8862;</b>Interfaces</span></span><span class="folder-caption"><span>Project previews</span><span class="folder-open">Explore projects &#8599;</span></span></a>
 </section>
@@ -157,18 +165,18 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 #work.pf-ready{position:relative;padding:24px 0 18px;overflow:hidden}
 #work.pf-ready .wheel{position:relative;width:min(100%,650px);height:clamp(345px,64vw,490px);aspect-ratio:auto;margin:0 auto;animation:none;rotate:none;perspective:1100px;--pw:clamp(104px,24vw,170px);--ph:clamp(100px,22vw,150px);--core:clamp(86px,19vw,130px);--px:clamp(91px,24vw,151px);--py:clamp(97px,25vw,139px)}
 #work.pf-ready .petals{inset:auto;left:50%;top:50%;width:clamp(150px,43vw,320px);height:auto;aspect-ratio:1;background:#dcc5ef;transform:translate(-50%,-50%) rotate(-2deg) scale(.88);transition:transform .8s cubic-bezier(.2,.8,.25,1.15),background .65s;pointer-events:none}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .petals{transform:translate(-50%,-50%) rotate(2deg) scale(1.03);background:#ba96ce}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .petals{transform:translate(-50%,-50%) rotate(2deg) scale(1.03);background:#ba96ce}
 #work.pf-ready .pf-wing{position:absolute;left:50%;top:50%;width:calc(var(--pw)*.67);height:calc(var(--ph)*.8);background:#f0c4cc;border-radius:12px 12px 65px 65px;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5);transition:transform .8s cubic-bezier(.2,.85,.22,1.15),opacity .45s;z-index:1}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-wing-left{opacity:1;transform:translate(calc(-50% - var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(-24deg)}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-wing-right{opacity:1;transform:translate(calc(-50% + var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(24deg)}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-wing-left{opacity:1;transform:translate(calc(-50% - var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(-24deg)}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-wing-right{opacity:1;transform:translate(calc(-50% + var(--px)*.62),calc(-50% - var(--py)*.67)) rotate(24deg)}
 #work.pf-ready .item{box-sizing:border-box;position:absolute;left:50%;top:50%;bottom:auto;right:auto;width:var(--pw);height:var(--ph);aspect-ratio:auto;margin:0;padding:10px;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:6px;background:var(--tone);color:#402137;text-decoration:none;border:0;border-radius:16px;box-shadow:0 7px 0 var(--edge),0 16px 24px #26081955;animation:none;translate:none;rotate:none;scale:none;transform:translate(-50%,-50%) var(--fold) scale(.58);transform-origin:center;opacity:0;visibility:hidden;pointer-events:none;backface-visibility:hidden;transition:transform .78s cubic-bezier(.18,.83,.25,1.13),opacity .38s,visibility 0s .78s;z-index:2;white-space:normal}
 #work.pf-ready .item::before{content:'';position:absolute;inset:5px;border:1px solid #fff8;border-radius:12px;pointer-events:none}
 #work.pf-ready .drawing{--tone:#eac1cc;--edge:#c993a9;--dx:0px;--dy:calc(-1 * var(--py));--r:-2deg;--fold:rotateX(-94deg);--delay:0ms}
 #work.pf-ready .photography{--tone:#e4c8ef;--edge:#b89bc9;--dx:calc(-1 * var(--px));--dy:0px;--r:-3deg;--fold:rotateY(94deg);--delay:120ms}
 #work.pf-ready .branding{--tone:#e4a5c5;--edge:#c486a9;--dx:var(--px);--dy:0px;--r:3deg;--fold:rotateY(-94deg);--delay:240ms}
 #work.pf-ready .ui-ux{--tone:#d8bae9;--edge:#a98abe;--dx:0px;--dy:var(--py);--r:2deg;--fold:rotateX(94deg);--delay:360ms}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .item{opacity:1;visibility:visible;pointer-events:auto;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));transition-delay:var(--delay),var(--delay),0s}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .item:is(:hover,:focus-visible){transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(0deg) scale(1.05);z-index:4;transition-duration:.24s;transition-delay:0s;outline:2px solid #fff4e5;outline-offset:3px}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .item{opacity:1;visibility:visible;pointer-events:auto;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));transition-delay:var(--delay),var(--delay),0s}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .item:is(:hover,:focus-visible){transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(0deg) scale(1.05);z-index:4;transition-duration:.24s;transition-delay:0s;outline:2px solid #fff4e5;outline-offset:3px}
 #work.pf-ready .pf-visual{display:grid;place-items:center;position:relative;flex:1;min-height:0;border-radius:9px;background:#fff5;overflow:hidden}
 #work.pf-ready .pf-item-label{display:flex;justify-content:space-between;align-items:center;gap:4px;font:700 clamp(10px,1.5vw,14px)/1.1 Nunito,Arial,sans-serif;white-space:nowrap}
 #work.pf-ready .pf-draw-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#ead0c6;padding:3px}
@@ -186,10 +194,10 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 #work.pf-ready .pf-center:focus-visible{outline:3px solid #ffbf36;outline-offset:5px}
 #work.pf-ready .pf-center-symbol{font:clamp(27px,5vw,40px)/1 Georgia,serif;transition:transform .6s}
 #work.pf-ready .pf-center-text{font:700 clamp(11px,1.5vw,14px)/1.2 Nunito,Arial,sans-serif}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-center-symbol{transform:rotate(45deg)}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-center-symbol{transform:rotate(45deg)}
 #work.pf-ready .pf-hint{margin:0 auto;text-align:center;font:600 13px/1.4 Nunito,Arial,sans-serif;color:#f9e4ee;padding:0 8px 6px}
 #work.pf-ready .folder:not(:target){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-#work.pf-ready #drawing-folder:target{opacity:1;visibility:visible;pointer-events:auto;z-index:20}
+#work.pf-ready :is(#drawing-folder,#photography-folder):target{opacity:1;visibility:visible;pointer-events:auto;z-index:20}
 @media(max-width:380px){#work.pf-ready .wheel{--pw:94px;--ph:94px;--px:82px;--py:95px;--core:79px;height:330px}#work.pf-ready .item{padding:7px;gap:4px;border-radius:12px}#work.pf-ready .pf-item-label{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#work.pf-ready *,#work.pf-ready *::before,#work.pf-ready *::after{transition:none!important;animation:none!important}}
 
@@ -197,10 +205,10 @@ button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
 #work.pf-ready #pf-toggle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0;}
 #work.pf-ready #pf-toggle:focus-visible ~ .wheel .pf-center{outline:3px solid #ffbf36;outline-offset:5px;}
 #work.pf-ready .pf-center .pf-close-text,#work.pf-ready .pf-hint .pf-open-hint{display:none;}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-center .pf-open-text,
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-hint .pf-closed-hint{display:none;}
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-center .pf-close-text,
-#work.pf-ready:has(#pf-toggle:checked, #drawing-folder:target) .pf-hint .pf-open-hint{display:inline;}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-center .pf-open-text,
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-hint .pf-closed-hint{display:none;}
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-center .pf-close-text,
+#work.pf-ready:has(#pf-toggle:checked, :is(#drawing-folder,#photography-folder):target) .pf-hint .pf-open-hint{display:inline;}
 </style>
 <style id="paper-flower-refinement">
 /* Clear the old wheel badge styles only inside the new project petals. */
