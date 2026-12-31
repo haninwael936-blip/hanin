@@ -14,9 +14,23 @@
 footer{padding:5%}form,label{display:grid;gap:8px}form{width:min(100%,580px);gap:16px}input,textarea,button{font:inherit;border:0;border-radius:16px;padding:13px 18px;color:#402137;background:#fff4e5;width:100%;min-width:0}button{background:#ffbf36;cursor:pointer}textarea{resize:vertical}small{font-size:14px}
 @media(max-width:760px){.wheel{width:80%}#work{padding:10% 0}.item{font-size:2.65cqw}.star{font-size:14cqw}}
 @media(prefers-reduced-motion:reduce){.wheel,.item,.orbit b{animation:none}}
-</style><body>
+@media (prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes popin{from{opacity:0;transform:scale(.84) translateY(10%)}to{opacity:1;transform:none}}
+@keyframes sway{50%{transform:translateY(-6px) rotate(7deg)}}
+@keyframes twinkle{50%{scale:1.08}}
+header,.name,.art strong,.art p{animation:enter .7s ease-out backwards}
+.name{animation-delay:.12s}.art img{transform-origin:bottom;animation:popin .9s .16s cubic-bezier(.16,1,.3,1) backwards}
+.art strong,.art p{animation-delay:.45s}.art em,.name span{display:inline-block;animation:sway 4s ease-in-out infinite}
+.star{animation:twinkle 3s ease-in-out infinite}
+.talk,button,nav a{transition:transform .22s,box-shadow .22s}
+.talk:hover,button:hover,nav a:hover{transform:translateY(-3px)}
+button:hover,.talk:hover{box-shadow:0 6px 0 #ea7059}
+@supports(animation-timeline:view()){#work,#about,#services,footer{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+}</style><body>
 <header><img src="assets/LOGO.png" alt="HW"><nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><a class="talk" href="#contact">Let's Talk</a></header>
 <main><section class="hero"><div class="name"><span>✿</span><h1>Hanin<br>Wael</h1></div><div class="art"><div class="arch"></div><strong>Hey<br> I’m ↴</strong><p>Graphic<br>Designer</p><em>Skills</em><img src="assets/hanin.webp" alt="Hanin Wael"><div class="orbit"><b style="--i:0;color:#babaff">Pr</b><b style="--i:1;color:#aaaaff">Ae</b><b style="--i:2;color:#ff4084">Id</b><b style="--i:3;color:#ffab32">Ai</b><b style="--i:4;color:#44baff">Ps</b><b style="--i:5;color:white">CapCut</b><b style="--i:6;color:white">Canva</b></div></div></section>
 <section id="work" aria-label="Explore my work"><div class="wheel"><div class="petals"></div><a class="item drawing" href="project/drawing.html"><i aria-hidden="true">✒︎</i>Drawing</a><a class="item photography" href="project/photography.html"><i aria-hidden="true"><span></span></i>Photography</a><a class="item branding" href="project/branding.html"><i aria-hidden="true">B</i>Branding</a><a class="item ui-ux" href="project/ui-ux.html"><i aria-hidden="true"><span>▶</span></i>UI / UX</a><div class="star">✦</div></div></section>
 <section id="about"><h2>Hi, I’m Hanin!</h2><p>I’m a graphic designer based in Egypt. I work with type, photography and illustration to create brand identities and digital experiences.</p></section><section id="services"><h2>Services</h2><p>Illustration • Photography • Visual identity • Web &amp; app design</p></section></main>
 <footer id="contact"><div><h2>Contact Me</h2><p>Have a project in mind?</p></div><form id="message" method="post" action="https://formspree.io/f/mgayqyay"><label>Your name<input name="name" autocomplete="name" required></label><label>Your email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button type="submit">Send message</button></form></footer></body></html>
+
